@@ -6,7 +6,8 @@ dùng ESP32 + cảm biến PIR + MQTT + Node-RED Dashboard.
 ## Thành phần
 - ESP32 (mô phỏng trên Wokwi): https://wokwi.com/projects/476126405485005825
 - MQTT Broker: broker.hivemq.com
-- Node-RED + Dashboard
+- Node-RED:http://localhost:1880/#flow/8b4f48e5228fce2e
+- Dashboard:http://localhost:1880/dashboard-nguyen/warehouse
 
 ## Topic MQTT
 - `huit/iot/nhom02/de45/zone/+/state` – trạng thái từng zone
