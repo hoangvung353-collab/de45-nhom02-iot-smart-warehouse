@@ -1,0 +1,881 @@
+[
+    {
+        "id": "93a042c45c6fa3f5",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4db24fb945194f70",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8b4f48e5228fce2e",
+        "type": "tab",
+        "label": "W5 - MQTT Monitor",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8d99fc63108b4caa",
+        "type": "tab",
+        "label": "IoT Warehouse Dashboard - Nguyen",
+        "disabled": false,
+        "info": "Dashboard giám sát và điều khiển 3 Zone. Tách riêng khỏi flow Middleware của Vung."
+    },
+    {
+        "id": "a33b4d84f3fa79f5",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Local",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "8ebac9eccdc98aff",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "332101c9bf9247d5",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public - IoT Nhom 02",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "huit-nhom02-de45-dashboard-nguyen",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "358599cfb378427c",
+        "type": "ui-base",
+        "name": "Warehouse Dashboard",
+        "path": "/dashboard-nguyen",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-control",
+            "ui-notification"
+        ],
+        "showPathInSidebar": true,
+        "navigationStyle": "default",
+        "titleBarStyle": "fixed"
+    },
+    {
+        "id": "0e0cde1914854565",
+        "type": "ui-page",
+        "name": "Warehouse Monitoring",
+        "ui": "358599cfb378427c",
+        "path": "/warehouse",
+        "icon": "dashboard",
+        "layout": "grid",
+        "theme": "f2299bc876bf4bfd",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "78b7511294544fb1",
+        "type": "ui-group",
+        "name": "Giám sát và điều khiển 3 Zone",
+        "page": "0e0cde1914854565",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "f2299bc876bf4bfd",
+        "type": "ui-theme",
+        "name": "Warehouse Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#1565c0",
+            "bgPage": "#eef3f8",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cbd5e1"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "10px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "502c2be2402854ac",
+        "type": "mqtt in",
+        "z": "93a042c45c6fa3f5",
+        "name": "ESP32 Data",
+        "topic": "esp32/device01/data",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "a33b4d84f3fa79f5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "399ff235aadcefaa",
+        "type": "debug",
+        "z": "93a042c45c6fa3f5",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "b38c666bd6255872",
+        "type": "inject",
+        "z": "93a042c45c6fa3f5",
+        "name": "Test ESP32 Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"command\": \"led_on\" }",
+        "payloadType": "json",
+        "x": 220,
+        "y": 400,
+        "wires": [
+            [
+                "fbc5f4e1a0818814"
+            ]
+        ]
+    },
+    {
+        "id": "fbc5f4e1a0818814",
+        "type": "mqtt out",
+        "z": "93a042c45c6fa3f5",
+        "name": "ESP32 Command",
+        "topic": "esp32/device01/cmd",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a33b4d84f3fa79f5",
+        "x": 570,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "3abfc81f9068019e",
+        "type": "mqtt in",
+        "z": "8b4f48e5228fce2e",
+        "name": "",
+        "topic": "huit/iot/nhom02/de45/zone/+/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "8ebac9eccdc98aff",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "fb0334b5cc7bf6fa"
+            ]
+        ]
+    },
+    {
+        "id": "fb0334b5cc7bf6fa",
+        "type": "json",
+        "z": "8b4f48e5228fce2e",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 350,
+        "y": 140,
+        "wires": [
+            [
+                "30ad2d63caedfbee",
+                "6359c06ca8dad291",
+                "2eed64b6d42c7a58",
+                "98ed117aa380f365"
+            ]
+        ]
+    },
+    {
+        "id": "ce556bff82d8e44e",
+        "type": "debug",
+        "z": "8b4f48e5228fce2e",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "30ad2d63caedfbee",
+        "type": "function",
+        "z": "8b4f48e5228fce2e",
+        "name": "function 1",
+        "func": "\nconst p = msg.payload;\n\n// Kiểm tra payload\nif (!p || typeof p !== \"object\" || Array.isArray(p)) {\n    node.warn(\"Payload không hợp lệ\");\n    return null;\n}\n\nconst zoneId = Number(p.zone);\n\n// Kiểm tra Zone\nif (![1, 2, 3].includes(zoneId)) {\n    node.warn(\"Zone không hợp lệ\");\n    return null;\n}\n\n// Kiểm tra kiểu dữ liệu\nif (\n    typeof p.motion !== \"boolean\" ||\n    typeof p.led !== \"boolean\" ||\n    ![\"AUTO\", \"MANUAL\"].includes(p.mode)\n) {\n    node.warn(\"Dữ liệu trạng thái không hợp lệ\");\n    return null;\n}\n\n// Lấy trạng thái hiện tại\nlet states = flow.get(\"zoneStates\") || {};\n\n// Cập nhật Zone\nstates[zoneId] = {\n    zone: zoneId,\n    motion: p.motion,\n    led: p.led,\n    mode: p.mode,\n    lastUpdate: new Date().toISOString()\n};\n\n// Lưu trạng thái\nflow.set(\"zoneStates\", states);\n\n// Xuất kết quả\nmsg.payload = {\n    updatedZone: zoneId,\n    currentState: states[zoneId],\n    allZones: states\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 140,
+        "wires": [
+            [
+                "ce556bff82d8e44e"
+            ]
+        ]
+    },
+    {
+        "id": "cca4b04789bfd544",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "Zone 1 ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 120,
+        "y": 320,
+        "wires": [
+            [
+                "ae60cdc52c134e54"
+            ]
+        ]
+    },
+    {
+        "id": "ae60cdc52c134e54",
+        "type": "mqtt out",
+        "z": "8b4f48e5228fce2e",
+        "name": "MQTT Zone 1 Command",
+        "topic": "huit/iot/nhom02/de45/zone/1/cmd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8ebac9eccdc98aff",
+        "x": 670,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "75679dc8236edf57",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "Zone 1 OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "x": 130,
+        "y": 400,
+        "wires": [
+            [
+                "ae60cdc52c134e54"
+            ]
+        ]
+    },
+    {
+        "id": "f3c6b1a8b05ac58c",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "Zone 2 ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 120,
+        "y": 480,
+        "wires": [
+            [
+                "45c0530304a2d5d7"
+            ]
+        ]
+    },
+    {
+        "id": "031d82b590a59918",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "Zone 2 OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "x": 130,
+        "y": 560,
+        "wires": [
+            [
+                "45c0530304a2d5d7"
+            ]
+        ]
+    },
+    {
+        "id": "45c0530304a2d5d7",
+        "type": "mqtt out",
+        "z": "8b4f48e5228fce2e",
+        "name": "MQTT Zone 2 Command",
+        "topic": "huit/iot/nhom02/de45/zone/2/cmd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8ebac9eccdc98aff",
+        "x": 410,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "def5df591e7ea5c8",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "Zone 3 ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 120,
+        "y": 640,
+        "wires": [
+            [
+                "9f7e927e86e9d704"
+            ]
+        ]
+    },
+    {
+        "id": "53354fc65022e2c1",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "Zone 3 OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "x": 130,
+        "y": 720,
+        "wires": [
+            [
+                "9f7e927e86e9d704"
+            ]
+        ]
+    },
+    {
+        "id": "9f7e927e86e9d704",
+        "type": "mqtt out",
+        "z": "8b4f48e5228fce2e",
+        "name": "MQTT Zone 3 Command",
+        "topic": "huit/iot/nhom02/de45/zone/3/cmd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8ebac9eccdc98aff",
+        "x": 490,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "090b52208a8afb34",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "ALL ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 110,
+        "y": 780,
+        "wires": [
+            [
+                "3a6ecfe8f16bcc59"
+            ]
+        ]
+    },
+    {
+        "id": "d733da32b9d0de3e",
+        "type": "inject",
+        "z": "8b4f48e5228fce2e",
+        "name": "ALL OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "x": 120,
+        "y": 860,
+        "wires": [
+            [
+                "3a6ecfe8f16bcc59"
+            ]
+        ]
+    },
+    {
+        "id": "3a6ecfe8f16bcc59",
+        "type": "mqtt out",
+        "z": "8b4f48e5228fce2e",
+        "name": "MQTT ALL Command",
+        "topic": "huit/iot/nhom02/de45/all/cmd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8ebac9eccdc98aff",
+        "x": 480,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "6359c06ca8dad291",
+        "type": "function",
+        "z": "8b4f48e5228fce2e",
+        "name": "Auto Rule - Zone 1 Motion",
+        "func": "\nconst p = msg.payload;\n\n// Chỉ xử lý trạng thái của Zone 1\nif (!p || Number(p.zone) !== 1) {\n    return null;\n}\n\n// Ghi nhớ trạng thái chuyển động trước đó\nconst wasMotion = flow.get(\"zone1Motion\") === true;\nconst isMotion = p.motion === true;\n\nflow.set(\"zone1Motion\", isMotion);\n\n// Chỉ gửi ON khi chuyển từ không có chuyển động\n// sang có chuyển động\nif (isMotion && !wasMotion) {\n    msg.payload = \"ON\";\n    return msg;\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 280,
+        "wires": [
+            [
+                "ae60cdc52c134e54"
+            ]
+        ]
+    },
+    {
+        "id": "2eed64b6d42c7a58",
+        "type": "function",
+        "z": "8b4f48e5228fce2e",
+        "name": "Auto Rule - Zone  2 Motion",
+        "func": "const p = msg.payload;\n\n// Chi xu ly Zone 2\nif (!p || Number(p.zone) !== 2) {\n    return null;\n}\n\n// Ghi nho trang thai chuyen dong truoc do\nconst wasMotion = flow.get(\"zone2Motion\") === true;\nconst isMotion = p.motion === true;\n\nflow.set(\"zone2Motion\", isMotion);\n\n// Chi gui ON khi chuyen tu false sang true\nif (isMotion && !wasMotion) {\n    msg.payload = \"ON\";\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 460,
+        "wires": [
+            [
+                "45c0530304a2d5d7"
+            ]
+        ]
+    },
+    {
+        "id": "98ed117aa380f365",
+        "type": "function",
+        "z": "8b4f48e5228fce2e",
+        "name": "Auto Rule - Zone 3  Motion",
+        "func": "const p = msg.payload;\n\n// Chi xu ly Zone 3\nif (!p || Number(p.zone) !== 3) {\n    return null;\n}\n\n// Ghi nho trang thai chuyen dong truoc do\nconst wasMotion = flow.get(\"zone3Motion\") === true;\nconst isMotion = p.motion === true;\n\nflow.set(\"zone3Motion\", isMotion);\n\n// Chi gui ON khi chuyen tu false sang true\nif (isMotion && !wasMotion) {\n    msg.payload = \"ON\";\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 600,
+        "wires": [
+            [
+                "9f7e927e86e9d704"
+            ]
+        ]
+    },
+    {
+        "id": "8717efc4dda5ea36",
+        "type": "mqtt in",
+        "z": "8b4f48e5228fce2e",
+        "name": "",
+        "topic": "huit/iot/nhom02/de45/device/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "8ebac9eccdc98aff",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1280,
+        "y": 140,
+        "wires": [
+            [
+                "adf2809c0bf06180",
+                "ce556bff82d8e44e"
+            ]
+        ]
+    },
+    {
+        "id": "adf2809c0bf06180",
+        "type": "debug",
+        "z": "8b4f48e5228fce2e",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 980,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "d5ba23f877934107",
+        "type": "mqtt in",
+        "z": "8d99fc63108b4caa",
+        "name": "Nhận trạng thái 3 Zone",
+        "topic": "huit/iot/nhom02/de45/zone/+/state",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "332101c9bf9247d5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 160,
+        "wires": [
+            [
+                "621cce4a6c6342a5"
+            ]
+        ]
+    },
+    {
+        "id": "2f6513aeb7a94a81",
+        "type": "mqtt in",
+        "z": "8d99fc63108b4caa",
+        "name": "Nhận trạng thái thiết bị LWT",
+        "topic": "huit/iot/nhom02/de45/device/status",
+        "qos": "1",
+        "datatype": "auto",
+        "broker": "332101c9bf9247d5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "621cce4a6c6342a5"
+            ]
+        ]
+    },
+    {
+        "id": "621cce4a6c6342a5",
+        "type": "function",
+        "z": "8d99fc63108b4caa",
+        "name": "Chuẩn hóa dữ liệu MQTT",
+        "func": "// Chuẩn hóa dữ liệu từ firmware ESP32 V4 trước khi gửi lên Dashboard.\nconst topic = String(msg.topic || \"\");\nlet payload = msg.payload;\n\nif (Buffer.isBuffer(payload)) {\n    payload = payload.toString(\"utf8\");\n}\n\nif (topic === \"huit/iot/nhom02/de45/device/status\") {\n    const status = String(payload || \"\").trim().toUpperCase();\n    if (status !== \"ONLINE\" && status !== \"OFFLINE\") {\n        node.warn(\"Payload device/status không hợp lệ: \" + status);\n        return null;\n    }\n    msg.payload = { kind: \"device\", status: status };\n    return msg;\n}\n\ntry {\n    const data = (typeof payload === \"string\") ? JSON.parse(payload) : payload;\n    const zone = Number(data.zone);\n    if (![1, 2, 3].includes(zone) ||\n        typeof data.motion !== \"boolean\" ||\n        typeof data.led !== \"boolean\" ||\n        ![\"AUTO\", \"MANUAL\"].includes(String(data.mode).toUpperCase())) {\n        node.warn(\"Payload Zone không đúng cấu trúc firmware V4: \" + JSON.stringify(data));\n        return null;\n    }\n\n    msg.payload = {\n        kind: \"zone\",\n        zone: zone,\n        motion: data.motion,\n        led: data.led,\n        mode: String(data.mode).toUpperCase()\n    };\n    return msg;\n} catch (err) {\n    node.warn(\"Không phân tích được JSON trạng thái Zone: \" + err.message);\n    return null;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 190,
+        "wires": [
+            [
+                "122e3b097b9445aa"
+            ]
+        ]
+    },
+    {
+        "id": "3fdb60d5aee24f44",
+        "type": "function",
+        "z": "8d99fc63108b4caa",
+        "name": "Kiểm tra lệnh Dashboard",
+        "func": "// Chỉ cho phép 4 topic command đã được firmware V4 định nghĩa và payload ON/OFF.\nconst allowed = new Set([\n    \"huit/iot/nhom02/de45/zone/1/cmd\",\n    \"huit/iot/nhom02/de45/zone/2/cmd\",\n    \"huit/iot/nhom02/de45/zone/3/cmd\",\n    \"huit/iot/nhom02/de45/all/cmd\"\n]);\nconst topic = String(msg.topic || \"\");\nconst payload = String(msg.payload || \"\").trim().toUpperCase();\n\nif (!allowed.has(topic)) {\n    node.warn(\"Từ chối topic điều khiển không hợp lệ: \" + topic);\n    return null;\n}\nif (payload !== \"ON\" && payload !== \"OFF\") {\n    node.warn(\"Từ chối payload điều khiển không hợp lệ: \" + payload);\n    return null;\n}\nmsg.topic = topic;\nmsg.payload = payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1010,
+        "y": 300,
+        "wires": [
+            [
+                "ae6738935fed4f54"
+            ]
+        ]
+    },
+    {
+        "id": "ae6738935fed4f54",
+        "type": "mqtt out",
+        "z": "8d99fc63108b4caa",
+        "name": "Gửi lệnh xuống ESP32",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "332101c9bf9247d5",
+        "x": 1240,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "122e3b097b9445aa",
+        "type": "ui-template",
+        "z": "8d99fc63108b4caa",
+        "group": "78b7511294544fb1",
+        "page": "",
+        "ui": "",
+        "name": "Warehouse 3-Zone Dashboard",
+        "order": 1,
+        "width": "12",
+        "height": "10",
+        "head": "",
+        "format": "<template>\n  <div class=\"warehouse-dashboard\">\n    <div class=\"hero\">\n      <div>\n        <div class=\"eyebrow\">IOT · SMART WAREHOUSE LIGHTING</div>\n        <h1>Warehouse Monitoring</h1>\n        <p>Giám sát và điều khiển hệ thống chiếu sáng theo 3 khu vực</p>\n      </div>\n      <div class=\"connection\" :class=\"deviceStatus.toLowerCase()\">\n        <span class=\"pulse\"></span>\n        <div><small>ESP32 DEVICE</small><strong>{{ deviceStatus }}</strong></div>\n      </div>\n    </div>\n\n    <div class=\"summary-grid\">\n      <div class=\"summary-card\">\n        <span class=\"summary-label\">ACTIVE ZONES</span>\n        <strong>{{ activeZones }} <small>/ 3</small></strong>\n        <span class=\"summary-hint\">Khu vực đang phát hiện chuyển động</span>\n      </div>\n      <div class=\"summary-card\">\n        <span class=\"summary-label\">LED ĐANG BẬT</span>\n        <strong>{{ ledOnCount }} <small>/ 3</small></strong>\n        <span class=\"summary-hint\">Tổng số đèn đang hoạt động</span>\n      </div>\n      <div class=\"summary-card\">\n        <span class=\"summary-label\">CHẾ ĐỘ ĐIỀU KHIỂN</span>\n        <strong>{{ manualCount }} <small>MANUAL</small></strong>\n        <span class=\"summary-hint\">{{ 3 - manualCount }} Zone ở chế độ AUTO</span>\n      </div>\n    </div>\n\n    <div class=\"section-heading\">\n      <div><h2>Giám sát khu vực</h2><p>Trạng thái nhận trực tiếp từ ESP32 qua MQTT</p></div>\n      <span class=\"updated\">Cập nhật: {{ lastUpdate }}</span>\n    </div>\n\n    <div class=\"zone-grid\">\n      <div v-for=\"zone in zones\" :key=\"zone.id\" class=\"zone-card\" :class=\"{ 'led-active': zone.led === true }\">\n        <div class=\"zone-top\">\n          <div class=\"zone-icon\">Z{{ zone.id }}</div>\n          <span class=\"mode-pill\" :class=\"zone.mode.toLowerCase()\">{{ zone.mode }}</span>\n        </div>\n        <h3>Zone {{ zone.id }}</h3>\n        <div class=\"metric-row\">\n          <span>Cảm biến PIR</span>\n          <b :class=\"zone.motion === true ? 'state-on' : zone.motion === false ? 'state-off' : 'state-wait'\">\n            {{ zone.motion === true ? 'MOTION' : zone.motion === false ? 'NO MOTION' : 'WAITING' }}\n          </b>\n        </div>\n        <div class=\"metric-row\">\n          <span>Đèn LED</span>\n          <b :class=\"zone.led === true ? 'state-on' : zone.led === false ? 'state-off' : 'state-wait'\">\n            {{ zone.led === true ? 'ON' : zone.led === false ? 'OFF' : 'WAITING' }}\n          </b>\n        </div>\n        <div class=\"zone-actions\">\n          <button class=\"control-btn on\" @click=\"sendCommand(zone.id, 'ON')\">BẬT ĐÈN</button>\n          <button class=\"control-btn off\" @click=\"sendCommand(zone.id, 'OFF')\">TẮT ĐÈN</button>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"control-panel\">\n      <div><h2>Điều khiển toàn hệ thống</h2><p>Lệnh được gửi qua MQTT đến ESP32</p></div>\n      <div class=\"all-actions\">\n        <button class=\"all-btn all-on\" @click=\"sendCommand('ALL', 'ON')\">ALL ON · BẬT TẤT CẢ</button>\n        <button class=\"all-btn all-off\" @click=\"sendCommand('ALL', 'OFF')\">ALL OFF · TẮT TẤT CẢ</button>\n      </div>\n    </div>\n\n    <div class=\"notice\" :class=\"deviceStatus === 'OFFLINE' ? 'notice-error' : deviceStatus === 'ONLINE' ? 'notice-ok' : 'notice-wait'\">\n      <strong>{{ deviceStatus === 'OFFLINE' ? 'CẢNH BÁO: THIẾT BỊ OFFLINE' : deviceStatus === 'ONLINE' ? 'THIẾT BỊ ĐANG KẾT NỐI' : 'ĐANG CHỜ TRẠNG THÁI THIẾT BỊ' }}</strong>\n      <span>{{ deviceStatus === 'OFFLINE' ? 'Không thể đảm bảo lệnh điều khiển từ Dashboard đến ESP32.' : deviceStatus === 'ONLINE' ? 'ESP32 đã kết nối MQTT và có thể nhận lệnh điều khiển.' : 'Chờ bản tin retained ONLINE/OFFLINE từ MQTT broker.' }}</span>\n    </div>\n    <div class=\"footnote\">Topic điều khiển sử dụng đúng firmware V4 · Payload lệnh: ON / OFF · AUTO/MANUAL do ESP32 quản lý</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      deviceStatus: 'UNKNOWN',\n      lastUpdate: '--',\n      lastCommand: '',\n      zones: [\n        { id: 1, motion: null, led: null, mode: 'WAITING' },\n        { id: 2, motion: null, led: null, mode: 'WAITING' },\n        { id: 3, motion: null, led: null, mode: 'WAITING' }\n      ]\n    }\n  },\n  computed: {\n    activeZones() { return this.zones.filter(z => z.motion === true).length },\n    ledOnCount() { return this.zones.filter(z => z.led === true).length },\n    manualCount() { return this.zones.filter(z => z.mode === 'MANUAL').length }\n  },\n  watch: {\n    msg: function(newMsg) {\n      const p = newMsg && newMsg.payload\n      if (!p) return\n      if (p.kind === 'device') {\n        this.deviceStatus = p.status\n        this.lastUpdate = new Date().toLocaleTimeString()\n      } else if (p.kind === 'zone') {\n        const z = this.zones.find(item => item.id === Number(p.zone))\n        if (!z) return\n        z.motion = p.motion\n        z.led = p.led\n        z.mode = p.mode\n        this.lastUpdate = new Date().toLocaleTimeString()\n      }\n    }\n  },\n  methods: {\n    sendCommand(zone, command) {\n      const topic = zone === 'ALL'\n        ? 'huit/iot/nhom02/de45/all/cmd'\n        : `huit/iot/nhom02/de45/zone/${zone}/cmd`\n      this.lastCommand = `${topic} → ${command}`\n      this.send({ topic: topic, payload: command })\n    }\n  }\n}\n</script>\n\n<style>\n.warehouse-dashboard{font-family:Inter,Roboto,Arial,sans-serif;color:#172033;padding:8px 4px 18px}\n.warehouse-dashboard .hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px;border-radius:16px;background:linear-gradient(120deg,#102a43,#174a75);color:#fff;margin-bottom:16px}\n.warehouse-dashboard .eyebrow{font-size:11px;letter-spacing:2px;color:#a9d7f5;font-weight:700}\n.warehouse-dashboard h1{font-size:27px;margin:7px 0 5px;font-weight:800}\n.warehouse-dashboard .hero p{margin:0;color:#d6e6f2;font-size:13px}\n.warehouse-dashboard .connection{display:flex;align-items:center;gap:10px;background:#ffffff18;border:1px solid #ffffff30;padding:10px 16px;border-radius:12px;min-width:125px}\n.warehouse-dashboard .connection small{display:block;font-size:9px;letter-spacing:1px;opacity:.8}\n.warehouse-dashboard .connection strong{font-size:16px}\n.warehouse-dashboard .pulse{width:11px;height:11px;border-radius:50%;background:#fbbf24}\n.warehouse-dashboard .connection.online .pulse{background:#4ade80;box-shadow:0 0 0 5px #4ade8030}\n.warehouse-dashboard .connection.offline .pulse{background:#fb7185;box-shadow:0 0 0 5px #fb718530}\n.warehouse-dashboard .summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}\n.warehouse-dashboard .summary-card{background:#fff;border:1px solid #e1e8f0;border-radius:13px;padding:16px;box-shadow:0 2px 8px #17203308}\n.warehouse-dashboard .summary-label{display:block;font-size:10px;letter-spacing:1px;color:#64748b;font-weight:800}\n.warehouse-dashboard .summary-card strong{display:block;font-size:29px;margin:7px 0;color:#173b5e}\n.warehouse-dashboard .summary-card strong small{font-size:13px;color:#64748b}\n.warehouse-dashboard .summary-hint{font-size:11px;color:#64748b}\n.warehouse-dashboard .section-heading{display:flex;justify-content:space-between;align-items:end;margin:8px 2px 12px;gap:12px}\n.warehouse-dashboard h2{font-size:18px;margin:0 0 4px;color:#173b5e}\n.warehouse-dashboard .section-heading p,.warehouse-dashboard .control-panel p{font-size:12px;color:#64748b;margin:0}\n.warehouse-dashboard .updated{font-size:11px;color:#64748b}\n.warehouse-dashboard .zone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}\n.warehouse-dashboard .zone-card{background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:16px;box-shadow:0 3px 10px #17203308}\n.warehouse-dashboard .zone-card.led-active{border-color:#22c55e;box-shadow:0 0 0 1px #22c55e20}\n.warehouse-dashboard .zone-top{display:flex;justify-content:space-between;align-items:center}\n.warehouse-dashboard .zone-icon{width:40px;height:40px;border-radius:11px;background:#e8f1fb;color:#155e9a;display:grid;place-items:center;font-weight:900}\n.warehouse-dashboard .mode-pill{font-size:10px;font-weight:800;padding:5px 9px;border-radius:20px;background:#e2e8f0;color:#475569}\n.warehouse-dashboard .mode-pill.auto{background:#dcfce7;color:#166534}\n.warehouse-dashboard .mode-pill.manual{background:#fef3c7;color:#92400e}\n.warehouse-dashboard .zone-card h3{font-size:18px;margin:12px 0;color:#172033}\n.warehouse-dashboard .metric-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #edf1f5;font-size:12px;color:#64748b}\n.warehouse-dashboard .metric-row b{font-size:11px}\n.warehouse-dashboard .state-on{color:#15803d}.warehouse-dashboard .state-off{color:#64748b}.warehouse-dashboard .state-wait{color:#d97706}\n.warehouse-dashboard .zone-actions{display:flex;gap:8px;margin-top:13px}\n.warehouse-dashboard button{border:0;border-radius:8px;padding:10px 9px;font-weight:800;font-size:11px;cursor:pointer;transition:.15s}\n.warehouse-dashboard button:hover{filter:brightness(.96);transform:translateY(-1px)}\n.warehouse-dashboard .control-btn{flex:1}\n.warehouse-dashboard .on,.warehouse-dashboard .all-on{background:#dcfce7;color:#166534}\n.warehouse-dashboard .off,.warehouse-dashboard .all-off{background:#fee2e2;color:#991b1b}\n.warehouse-dashboard .control-panel{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:17px;margin-top:16px}\n.warehouse-dashboard .all-actions{display:flex;gap:8px}\n.warehouse-dashboard .all-btn{padding:12px 15px}\n.warehouse-dashboard .notice{display:flex;flex-direction:column;gap:4px;padding:13px 16px;border-radius:10px;margin-top:14px;font-size:12px}\n.warehouse-dashboard .notice span{font-size:11px}\n.warehouse-dashboard .notice-ok{background:#dcfce7;color:#166534}\n.warehouse-dashboard .notice-error{background:#fee2e2;color:#991b1b}\n.warehouse-dashboard .notice-wait{background:#fef3c7;color:#92400e}\n.warehouse-dashboard .footnote{font-size:10px;color:#64748b;text-align:center;margin-top:14px}\n@media(max-width:800px){.warehouse-dashboard .zone-grid{grid-template-columns:1fr}.warehouse-dashboard .summary-grid{grid-template-columns:1fr}.warehouse-dashboard .hero,.warehouse-dashboard .control-panel{align-items:flex-start;flex-direction:column}.warehouse-dashboard .all-actions{width:100%;flex-direction:column}.warehouse-dashboard .section-heading{align-items:flex-start;flex-direction:column}}\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 770,
+        "y": 200,
+        "wires": [
+            [
+                "3fdb60d5aee24f44"
+            ]
+        ]
+    },
+    {
+        "id": "fbf08717a93d54a6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
